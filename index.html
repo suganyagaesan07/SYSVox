@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS Voxora</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Module -->
+    <div id="loginModule" class="module active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1 class="brand-title">SYS Voxora</h1>
+                <p class="tagline">Text. Speak. Convert. Connect.</p>
+                <form id="loginForm" class="login-form">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Enter to Voxora</button>
+                </form>
+                <div class="login-footer">
+                    <p>Login to see Magic ✨</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Module -->
+    <div id="homeModule" class="module">
+        <nav class="navbar">
+            <div class="nav-brand">SYS Voxora</div>
+            <div class="nav-links">
+                <a href="#" data-module="homeModule" class="nav-link active">Home</a>
+                <a href="#" data-module="voiceCustomModule" class="nav-link">Voice Customized</a>
+                <a href="#" data-module="ttsModule" class="nav-link">Text to Speech</a>
+                <a href="#" data-module="sttModule" class="nav-link">Speech to Text</a>
+                <a href="#" data-module="thankyouModule" class="nav-link">Logout</a>
+            </div>
+        </nav>
+
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to SYS Voxora</h1>
+                <p class="hero-subtitle">Speak Globally. Understand Instantly.</p>
+                <div class="feature-cards">
+                    <div class="feature-card" data-module="voiceCustomModule">
+                        <div class="card-icon">🎙️</div>
+                        <h3>Voice Customization</h3>
+                        <p>Smart Voice Control Panel</p>
+                    </div>
+                    <div class="feature-card" data-module="ttsModule">
+                        <div class="card-icon">🗣️</div>
+                        <h3>Text to Speech</h3>
+                        <p>Make Your Text Speak Smartly</p>
+                    </div>
+                    <div class="feature-card" data-module="sttModule">
+                        <div class="card-icon">📝</div>
+                        <h3>Speech to Text</h3>
+                        <p>Talk and See Words Appear</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Customization Module -->
+    <div id="voiceCustomModule" class="module">
+        <nav class="navbar">
+            <div class="nav-brand">SYS Voxora</div>
+            <div class="nav-links">
+                <a href="#" data-module="homeModule" class="nav-link">Home</a>
+                <a href="#" data-module="voiceCustomModule" class="nav-link active">Voice Customized</a>
+                <a href="#" data-module="ttsModule" class="nav-link">Text to Speech</a>
+                <a href="#" data-module="sttModule" class="nav-link">Speech to Text</a>
+                <a href="#" data-module="thankyouModule" class="nav-link">Logout</a>
+            </div>
+        </nav>
+
+        <div class="content-section">
+            <div class="module-header">
+                <h2>Voice Customization</h2>
+                <p>Smart Voice Control Panel</p>
+            </div>
+
+            <div class="controls-container">
+                <div class="control-group">
+                    <label>Voice Gender</label>
+                    <div class="gender-selector">
+                        <button class="gender-btn active" data-gender="female">
+                            <span class="icon">👸🏻</span>
+                            <span>Female</span>
+                        </button>
+                        <button class="gender-btn" data-gender="male">
+                            <span class="icon">🤴🏻</span>
+                            <span>Male</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Pitch</label>
+                    <div class="slider-container">
+                        <input type="range" id="pitchSlider" min="0.5" max="2" step="0.1" value="1">
+                        <span class="slider-value" id="pitchValue">1.0</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Speed (Rate)</label>
+                    <div class="slider-container">
+                        <input type="range" id="rateSlider" min="0.5" max="2" step="0.1" value="1">
+                        <span class="slider-value" id="rateValue">1.0</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Volume</label>
+                    <div class="slider-container">
+                        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+                        <span class="slider-value" id="volumeValue">1.0</span>
+                    </div>
+                </div>
+
+                <div class="test-section">
+                    <h3>Test Your Voice Settings</h3>
+                    <textarea id="testText" placeholder="Enter text to test voice settings...">Hello! This is a test of my customized voice settings.</textarea>
+                    <button class="btn-primary" id="testVoiceBtn">Test Voice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Text to Speech Module -->
+    <div id="ttsModule" class="module">
+        <nav class="navbar">
+            <div class="nav-brand">SYS Voxora</div>
+            <div class="nav-links">
+                <a href="#" data-module="homeModule" class="nav-link">Home</a>
+                <a href="#" data-module="voiceCustomModule" class="nav-link">Voice Customized</a>
+                <a href="#" data-module="ttsModule" class="nav-link active">Text to Speech</a>
+                <a href="#" data-module="sttModule" class="nav-link">Speech to Text</a>
+                <a href="#" data-module="thankyouModule" class="nav-link">Logout</a>
+            </div>
+        </nav>
+
+        <div class="content-section">
+            <div class="module-header">
+                <h2>Text to Speech</h2>
+                <p>Convert your text to natural speech in multiple languages</p>
+            </div>
+
+            <div class="tts-container">
+                <div class="language-selector">
+                    <label>Select Language</label>
+                    <select id="ttsLanguage" class="language-dropdown">
+                        <option value="en-US">English (US)</option>
+                        <option value="en-GB">English (UK)</option>
+                        <option value="en-IN">English (India)</option>
+                        <option value="hi-IN">Hindi (हिन्दी)</option>
+                        <option value="ta-IN">Tamil (தமிழ்)</option>
+                        <option value="te-IN">Telugu (తెలుగు)</option>
+                        <option value="ml-IN">Malayalam (മലയാളം)</option>
+                        <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                        <option value="bn-IN">Bengali (বাংলা)</option>
+                        <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                        <option value="mr-IN">Marathi (मराठी)</option>
+                        <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                        <option value="ur-IN">Urdu (اردو)</option>
+                        <option value="es-ES">Spanish (Spain)</option>
+                        <option value="es-MX">Spanish (Mexico)</option>
+                        <option value="fr-FR">French</option>
+                        <option value="de-DE">German</option>
+                        <option value="it-IT">Italian</option>
+                        <option value="pt-BR">Portuguese (Brazil)</option>
+                        <option value="pt-PT">Portuguese (Portugal)</option>
+                        <option value="ru-RU">Russian</option>
+                        <option value="ja-JP">Japanese</option>
+                        <option value="zh-CN">Chinese (Simplified)</option>
+                        <option value="zh-TW">Chinese (Traditional)</option>
+                        <option value="ko-KR">Korean</option>
+                        <option value="ar-SA">Arabic</option>
+                        <option value="nl-NL">Dutch</option>
+                        <option value="pl-PL">Polish</option>
+                        <option value="tr-TR">Turkish</option>
+                        <option value="sv-SE">Swedish</option>
+                        <option value="da-DK">Danish</option>
+                        <option value="fi-FI">Finnish</option>
+                        <option value="no-NO">Norwegian</option>
+                        <option value="cs-CZ">Czech</option>
+                        <option value="hu-HU">Hungarian</option>
+                    </select>
+                </div>
+
+                <div class="text-input-area">
+                    <textarea id="ttsInput" placeholder="Enter text to convert to speech..." rows="8"></textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" id="speakBtn">
+                        <span class="btn-icon">🔊</span>
+                        Speak
+                    </button>
+                    <button class="btn-secondary" id="pauseBtn">
+                        <span class="btn-icon">⏸️</span>
+                        Pause
+                    </button>
+                    <button class="btn-secondary" id="stopBtn">
+                        <span class="btn-icon">⏹️</span>
+                        Stop
+                    </button>
+                </div>
+
+                <div class="info-panel">
+                    <p>💡 Tip: Customize voice settings in the Voice Settings module for better results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Speech to Text Module -->
+    <div id="sttModule" class="module">
+        <nav class="navbar">
+            <div class="nav-brand">SYS Voxora</div>
+            <div class="nav-links">
+                <a href="#" data-module="homeModule" class="nav-link">Home</a>
+                <a href="#" data-module="voiceCustomModule" class="nav-link">Voice Customized</a>
+                <a href="#" data-module="ttsModule" class="nav-link">Text to Speech</a>
+                <a href="#" data-module="sttModule" class="nav-link active">Speech to Text</a>
+                <a href="#" data-module="thankyouModule" class="nav-link">Logout</a>
+            </div>
+        </nav>
+
+        <div class="content-section">
+            <div class="module-header">
+                <h2>Speech to Text</h2>
+                <p>Transcribe your speech in real-time</p>
+            </div>
+
+            <div class="stt-container">
+                <div class="language-selector">
+                    <label>Recognition Language</label>
+                    <select id="sttLanguage" class="language-dropdown">
+                        <option value="en-US">English (US)</option>
+                        <option value="en-GB">English (UK)</option>
+                        <option value="en-IN">English (India)</option>
+                        <option value="hi-IN">Hindi (हिन्दी)</option>
+                        <option value="ta-IN">Tamil (தமிழ்)</option>
+                        <option value="te-IN">Telugu (తెలుగు)</option>
+                        <option value="ml-IN">Malayalam (മലയാളം)</option>
+                        <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                        <option value="bn-IN">Bengali (বাংলা)</option>
+                        <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                        <option value="mr-IN">Marathi (मराठी)</option>
+                        <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                        <option value="ur-IN">Urdu (اردو)</option>
+                        <option value="es-ES">Spanish (Spain)</option>
+                        <option value="es-MX">Spanish (Mexico)</option>
+                        <option value="fr-FR">French</option>
+                        <option value="de-DE">German</option>
+                        <option value="it-IT">Italian</option>
+                        <option value="pt-BR">Portuguese (Brazil)</option>
+                        <option value="pt-PT">Portuguese (Portugal)</option>
+                        <option value="ru-RU">Russian</option>
+                        <option value="ja-JP">Japanese</option>
+                        <option value="zh-CN">Chinese (Simplified)</option>
+                        <option value="zh-TW">Chinese (Traditional)</option>
+                        <option value="ko-KR">Korean</option>
+                        <option value="ar-SA">Arabic</option>
+                        <option value="nl-NL">Dutch</option>
+                        <option value="pl-PL">Polish</option>
+                        <option value="tr-TR">Turkish</option>
+                        <option value="sv-SE">Swedish</option>
+                        <option value="da-DK">Danish</option>
+                        <option value="fi-FI">Finnish</option>
+                        <option value="no-NO">Norwegian</option>
+                        <option value="cs-CZ">Czech</option>
+                        <option value="hu-HU">Hungarian</option>
+                    </select>
+                </div>
+
+                <div class="recording-area">
+                    <div class="mic-visualizer" id="micVisualizer">
+                        <div class="mic-icon">🎤</div>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <p class="status-text" id="statusText">Click the button below to start recording</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary btn-record" id="recordBtn">
+                        <span class="btn-icon">🎙️</span>
+                        Start Recording
+                    </button>
+                </div>
+
+                <div class="transcript-area">
+                    <label>Transcription</label>
+                    <textarea id="transcriptOutput" placeholder="Your speech will appear here..." rows="8" readonly></textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" id="copyTranscript">
+                        <span class="btn-icon">📋</span>
+                        Copy Text
+                    </button>
+                    <button class="btn-secondary" id="clearTranscript">
+                        <span class="btn-icon">🗑️</span>
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Module -->
+    <div id="thankyouModule" class="module">
+        <div class="thankyou-container">
+            <div class="thankyou-content">
+                <div class="thankyou-animation">
+                    <div class="heart-icon">❤️</div>
+                    <div class="sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">✨</span>
+                    </div>
+                </div>
+                <h1 class="thankyou-title">Thank You!</h1>
+                <p class="thankyou-message">We appreciate you visiting SYS Voxora</p>
+                <p class="thankyou-submessage">Your voice matters to us. Come back soon!</p>
+                <button class="btn-primary" id="backToLogin">Return to Login</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
